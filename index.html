@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ember: read the Bible every day, with friends</title>
+<meta name="description" content="Ember keeps your daily Bible reading going: log what you read, keep your streak, and read together with friends.">
+<meta property="og:title" content="Ember: read the Bible every day, with friends">
+<meta property="og:description" content="Log what you read, keep your streak, and read together with friends. Free for Android.">
+<meta property="og:image" content="https://vencedorx.github.io/ember-download/icon.png">
+<meta name="theme-color" content="#09090B">
+<link rel="icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --bg: #09090B; --surface: #161618; --line: #27272A; --text: #FAFAFA; --muted: #A1A1A6; --flame: #FF5F1F; --hi: #FFC24B; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--text); font-family: 'Geist', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  main { max-width: 460px; margin: 0 auto; padding: 56px 24px 40px; position: relative; }
+  .glow { position: fixed; left: 50%; top: -180px; width: 620px; height: 520px; transform: translateX(-50%); background: radial-gradient(closest-side, rgba(255, 95, 31, 0.28), rgba(255, 95, 31, 0)); pointer-events: none; }
+  .icon { width: 88px; height: 88px; border-radius: 22px; display: block; box-shadow: 0 12px 40px rgba(255, 95, 31, 0.25); }
+  h1 { font-size: 44px; line-height: 1; letter-spacing: -0.04em; margin: 28px 0 12px; font-weight: 600; }
+  h1 em { font-style: normal; color: var(--flame); }
+  .lead { font-size: 18px; line-height: 1.5; color: var(--muted); margin: 0 0 30px; }
+  .btn { display: flex; align-items: center; justify-content: center; gap: 10px; height: 60px; border-radius: 30px; background: var(--flame); color: #1A0800; font-weight: 600; font-size: 17px; text-decoration: none; transition: transform 0.15s; }
+  .btn:active { transform: scale(0.97); }
+  .btn svg { width: 20px; height: 20px; }
+  .small { font-size: 13px; color: var(--muted); text-align: center; margin: 12px 0 0; }
+  .features { list-style: none; padding: 0; margin: 40px 0 0; display: grid; gap: 10px; }
+  .features li { background: var(--surface); border-radius: 22px; padding: 18px 20px; }
+  .features b { display: block; font-weight: 600; margin-bottom: 4px; }
+  .features span { color: var(--muted); font-size: 15px; line-height: 1.45; }
+  h2 { font-size: 22px; letter-spacing: -0.02em; margin: 44px 0 12px; font-weight: 600; }
+  ol { margin: 0; padding-left: 20px; color: var(--muted); line-height: 1.6; font-size: 15px; }
+  ol li { margin-bottom: 6px; }
+  ol b { color: var(--text); font-weight: 600; }
+  .iphone { margin-top: 28px; padding: 16px 20px; border: 1px solid var(--line); border-radius: 20px; color: var(--muted); font-size: 14px; line-height: 1.5; }
+  footer { margin-top: 40px; color: var(--muted); font-size: 13px; text-align: center; }
+  a.inline { color: var(--hi); }
+</style>
+</head>
+<body>
+<div class="glow" aria-hidden="true"></div>
+<main>
+  <img class="icon" src="icon.png" alt="Ember app icon">
+  <h1>Keep your <em>ember</em> glowing.</h1>
+  <p class="lead">Read the Bible every day, keep your streak, and read together with friends and family.</p>
+
+  <a class="btn" id="download" href="https://github.com/VencedorX/ember-download/releases/latest/download/Ember.apk">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14"/></svg>
+    Download for Android
+  </a>
+  <p class="small">Free · about 50 MB · always the newest version</p>
+
+  <ul class="features">
+    <li><b>Log in seconds</b><span>Pick the book and chapters you read. Use any Bible you like: an app, print or audio.</span></li>
+    <li><b>A streak that's kind</b><span>Watch your ember grow each day, with a gentle reminder in the evening if you haven't read.</span></li>
+    <li><b>Read together</b><span>Start a group, see who has read today, cheer each other on, and read a book together chapter by chapter.</span></li>
+  </ul>
+
+  <h2>How to install</h2>
+  <ol>
+    <li>Tap <b>Download for Android</b> above.</li>
+    <li>Open the downloaded file. If your phone asks, allow your browser to <b>install unknown apps</b>.</li>
+    <li>Tap <b>Install</b>, then open Ember.</li>
+  </ol>
+
+  <div class="iphone">On an iPhone? Ember for iPhone isn't ready yet. It's coming.</div>
+
+  <footer>Ember · Bible reading, together</footer>
+</main>
+</body>
+</html>
