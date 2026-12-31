@@ -36,7 +36,7 @@
   ol b { color: var(--text); font-weight: 600; }
   .note { color: var(--muted); font-size: 15px; line-height: 1.5; margin: 0 0 16px; }
   /* Each phone sees its own way in first. */
-  .on-iphone #android, .on-iphone #android-steps { display: none; }
+  .on-iphone #android, .on-iphone #android-steps, .on-iphone #reminder { display: none; }
   .on-iphone #iphone h2 { margin-top: 0; }
   footer { margin-top: 40px; color: var(--muted); font-size: 13px; text-align: center; }
   a.inline { color: var(--hi); }
@@ -61,7 +61,7 @@
 
   <ul class="features">
     <li><b>Read and log</b><span>Read your Bible, then log it in seconds.</span></li>
-    <li><b>Keep your streak</b><span>Your ember grows every day you read, with a reminder at the time you choose.</span></li>
+    <li><b>Keep your streak</b><span>Your ember grows every day you read<span id="reminder">, with a reminder at the time you choose</span>.</span></li>
     <li><b>Read together</b><span>Start a group, see who has read today, cheer each other on, and read a book together chapter by chapter.</span></li>
   </ul>
 
