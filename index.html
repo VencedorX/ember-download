@@ -34,7 +34,10 @@
   ol { margin: 0; padding-left: 20px; color: var(--muted); line-height: 1.6; font-size: 15px; }
   ol li { margin-bottom: 6px; }
   ol b { color: var(--text); font-weight: 600; }
-  .iphone { margin-top: 28px; padding: 16px 20px; border: 1px solid var(--line); border-radius: 20px; color: var(--muted); font-size: 14px; line-height: 1.5; }
+  .note { color: var(--muted); font-size: 15px; line-height: 1.5; margin: 0 0 16px; }
+  /* Each phone sees its own way in first. */
+  .on-iphone #android, .on-iphone #android-steps { display: none; }
+  .on-iphone #iphone h2 { margin-top: 0; }
   footer { margin-top: 40px; color: var(--muted); font-size: 13px; text-align: center; }
   a.inline { color: var(--hi); }
 </style>
@@ -46,11 +49,15 @@
   <h1>Keep your <em>ember</em> glowing.</h1>
   <p class="lead">Read the Bible every day, keep your streak, and read together with friends and family.</p>
 
+  <div id="android">
   <a class="btn" id="download" href="https://github.com/VencedorX/ember-download/releases/latest/download/Ember.apk">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14"/></svg>
     Download for Android
   </a>
   <p class="small">Free · about 55 MB</p>
+  </div>
+
+  <div id="iphone-first"></div>
 
   <ul class="features">
     <li><b>Read and log</b><span>Read your Bible, then log it in seconds.</span></li>
@@ -58,16 +65,29 @@
     <li><b>Read together</b><span>Start a group, see who has read today, cheer each other on, and read a book together chapter by chapter.</span></li>
   </ul>
 
+  <div id="android-steps">
   <h2>How to install</h2>
   <ol>
     <li>Tap <b>Download for Android</b> above.</li>
     <li>Open the downloaded file. If your phone asks, allow your browser to <b>install unknown apps</b>.</li>
     <li>Tap <b>Install</b>, then open Ember.</li>
   </ol>
+  </div>
 
-  <div class="iphone">On an iPhone? Ember for iPhone isn't ready yet. It's coming.</div>
+  <section id="iphone">
+    <h2>On an iPhone</h2>
+    <p class="note">Open this page in Safari, tap the button, and add Ember to your Home Screen. No App Store needed.</p>
+    <a class="btn" id="open-ember" href="app/">Get Ember for iPhone</a>
+    <p class="small">Free · early test version</p>
+  </section>
 
   <footer>Ember · Bible reading, together</footer>
 </main>
+<script>
+  if (/iPhone|iPod/.test(navigator.userAgent)) {
+    document.body.classList.add('on-iphone');
+    document.getElementById('iphone-first').append(document.getElementById('iphone'));
+  }
+</script>
 </body>
 </html>

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+    <title>Ember</title>
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Ember" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#FFFFFF" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#09090B" />
+    <link rel="apple-touch-icon" href="/ember-download/app/apple-touch-icon.png" />
+    <link rel="manifest" href="/ember-download/app/manifest.webmanifest" />
+    <style>
+      html, body { background: #fff; overscroll-behavior: none; -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+      @media (prefers-color-scheme: dark) { html, body { background: #09090B; } }
+      #add { display: none; box-sizing: border-box; min-height: 100%; padding: 56px 26px 40px; background: #09090B; color: #FAFAFA; font: 500 17px/1.45 -apple-system, system-ui, sans-serif; }
+      .adding { overflow: auto !important; }
+      .adding #add { display: block; }
+      .adding #root { display: none; }
+      #add img { width: 76px; height: 76px; border-radius: 18px; display: block; box-shadow: 0 0 0 1px #2C2C31; }
+      #add h1 { font-size: 34px; line-height: 1.12; letter-spacing: -0.02em; margin: 26px 0 8px; }
+      #add p { color: #A1A1A6; margin: 0; }
+      #add ol { list-style: none; margin: 30px 0 26px; padding: 0; }
+      #add li { display: flex; gap: 14px; align-items: center; padding: 16px 0; border-bottom: 1px solid #232326; }
+      #add li:last-child { border: 0; }
+      #add li > svg { flex: none; width: 24px; height: 24px; padding: 10px; border-radius: 22px; background: #18181B; fill: none; stroke: #FF7A3D; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+      #add small { display: block; color: #A1A1A6; font-size: 14px; }
+    </style>
+    <!-- The `react-native-web` recommended style reset: https://necolas.github.io/react-native-web/docs/setup/#root-element -->
+    <style id="expo-reset">
+      /* These styles make the body full-height */
+      html,
+      body {
+        height: 100%;
+      }
+      /* These styles disable body scrolling if you are using <ScrollView> */
+      body {
+        overflow: hidden;
+      }
+      /* These styles make the root element full-height */
+      #root {
+        display: flex;
+        height: 100%;
+        flex: 1;
+      }
+    </style>
+  <link rel="icon" href="/ember-download/app/favicon.ico"/></head>
+
+  <body>
+    <!-- Use static rendering with Expo Router to support running without JavaScript. -->
+    <noscript> You need to enable JavaScript to run this app. </noscript>
+    <!-- The root element for your Expo app. -->
+    <div id="root"></div>
+  
+    <div id="add">
+      <img src="/ember-download/app/apple-touch-icon.png" alt="" />
+      <h1>Add Ember to your Home Screen</h1>
+      <p>Then open it from there, like any other app.</p>
+      <ol>
+        <li><svg viewBox="0 0 24 24"><path d="M12 15V3m0 0L8 7m4-4 4 4M8 11H6v10h12V11h-2" /></svg><span>Tap Share<small>Can’t see it? Tap the three dots first.</small></span></li>
+        <li><svg viewBox="0 0 24 24"><path d="M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4zM12 8v8M8 12h8" /></svg><span>Choose Add to Home Screen<small>You may need to scroll down.</small></span></li>
+        <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7" /></svg><span>Tap Add, then open Ember</span></li>
+      </ol>
+      <p><small>Not working? Open this page in Safari.</small></p>
+    </div>
+    <script>
+      // On an iPhone, Ember only starts from the Home Screen: what Safari saves isn't shared with the Home Screen app.
+      if (/iPhone|iPod/.test(navigator.userAgent) && !navigator.standalone && !matchMedia('(display-mode: standalone)').matches) {
+        document.documentElement.className = document.body.className = 'adding';
+      } else {
+        ["/ember-download/app/_expo/static/js/web/__expo-metro-runtime-a75cbb0a3bb0b930e7b6db73a09a7b53.js","/ember-download/app/_expo/static/js/web/__common-342c8b392302b23cc73f68950596d4b5.js","/ember-download/app/_expo/static/js/web/index-664b0e37e489593c9c6fffc05feaceb8.js"].forEach(function (src) { var s = document.createElement('script'); s.src = src; s.async = false; document.body.appendChild(s); });
+        if ('serviceWorker' in navigator) navigator.serviceWorker.register("/ember-download/app/sw.js").catch(function () {});
+        if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {});
+      }
+    </script>
+</body>
+</html>
