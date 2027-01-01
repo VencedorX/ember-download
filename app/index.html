@@ -80,7 +80,7 @@
       if (/iPhone|iPod/.test(navigator.userAgent) && !navigator.standalone && !matchMedia('(display-mode: standalone)').matches) {
         document.documentElement.className = document.body.className = 'adding';
       } else {
-        ["/ember-download/app/_expo/static/js/web/__expo-metro-runtime-a75cbb0a3bb0b930e7b6db73a09a7b53.js","/ember-download/app/_expo/static/js/web/__common-342c8b392302b23cc73f68950596d4b5.js","/ember-download/app/_expo/static/js/web/index-664b0e37e489593c9c6fffc05feaceb8.js"].forEach(function (src) { var s = document.createElement('script'); s.src = src; s.async = false; s.onerror = function () { document.getElementById('stuck').hidden = false; }; document.body.appendChild(s); });
+        ["/ember-download/app/_expo/static/js/web/__expo-metro-runtime-a75cbb0a3bb0b930e7b6db73a09a7b53.js","/ember-download/app/_expo/static/js/web/__common-590c330e2a8ae2cb4dcfccbf194e39b7.js","/ember-download/app/_expo/static/js/web/index-664b0e37e489593c9c6fffc05feaceb8.js"].forEach(function (src) { var s = document.createElement('script'); s.src = src; s.async = false; s.onerror = function () { document.getElementById('stuck').hidden = false; }; document.body.appendChild(s); });
         // The flame stays until the first screen is up.
         var root = document.getElementById('root');
         var seen = new MutationObserver(function () { if (root.textContent) { seen.disconnect(); document.getElementById('boot').remove(); } });

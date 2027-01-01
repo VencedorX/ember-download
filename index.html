@@ -38,7 +38,8 @@
   /* Each phone sees its own way in first. */
   .on-iphone #android, .on-iphone #android-steps, .on-iphone #reminder { display: none; }
   .on-iphone #iphone h2 { margin-top: 0; }
-  footer { margin-top: 40px; color: var(--muted); font-size: 13px; text-align: center; }
+  footer { margin-top: 40px; color: var(--muted); font-size: 13px; line-height: 2; text-align: center; }
+  footer a { color: inherit; }
   a.inline { color: var(--hi); }
 </style>
 </head>
@@ -81,7 +82,7 @@
     <p class="small">Free · early test version</p>
   </section>
 
-  <footer>Ember · Bible reading, together</footer>
+  <footer>Ember · Bible reading, together<br><a href="privacy.html">Privacy</a> · <a href="mailto:ember.reading.app@gmail.com">Contact</a></footer>
 </main>
 <script>
   if (/iPhone|iPod/.test(navigator.userAgent)) {
