@@ -20,6 +20,9 @@
       #boot svg { width: 56px; height: 56px; animation: glow 1.6s ease-in-out infinite alternate; }
       #boot button { font: inherit; font-weight: 600; color: #FF7A3D; background: none; border: 0; padding: 10px 16px; }
       .adding #boot, #boot [hidden] { display: none; }
+      .wide { background: #09090B radial-gradient(70% 60% at 50% 0, rgba(255, 95, 31, 0.16), transparent) no-repeat; }
+      .wide #root, .wide #boot { display: none; }
+      .wide iframe { position: fixed; inset: 0; margin: auto; width: 100%; max-width: 480px; height: 100%; max-height: min(960px, calc(100% - 48px)); border: 0; border-radius: 32px; background: #09090B; box-shadow: 0 0 0 1px #2C2C31, 0 24px 80px rgba(0, 0, 0, 0.5); }
       @keyframes glow { from { opacity: 0.45; transform: scale(0.94); } to { opacity: 1; transform: none; } }
       #add { display: none; box-sizing: border-box; min-height: 100%; padding: 24px 24px; background: #09090B; color: #FAFAFA; font: 400 16px/1.45 -apple-system, system-ui, sans-serif; }
       .adding { overflow: auto !important; }
@@ -90,10 +93,23 @@
     </div>
     <script>
       // On an iPhone, Ember only starts from the Home Screen: what Safari saves isn't shared with the Home Screen app.
-      if (/iPhone|iPod/.test(navigator.userAgent) && !navigator.standalone && !matchMedia('(display-mode: standalone)').matches) {
+      // The download page's two iPhone buttons end in ?web (use it in the browser) and ?add (show the steps).
+      var web = false;
+      try {
+        if (/[?&]web\b/.test(location.search)) localStorage.setItem('ember-web', '1');
+        if (/[?&]add\b/.test(location.search)) localStorage.removeItem('ember-web');
+        web = localStorage.getItem('ember-web') === '1';
+      } catch (e) { web = /[?&]web\b/.test(location.search); }
+      if (!web && /iPhone|iPod/.test(navigator.userAgent) && !navigator.standalone && !matchMedia('(display-mode: standalone)').matches) {
         document.documentElement.className = document.body.className = /CriOS/.test(navigator.userAgent) ? 'adding chrome' : 'adding';
+      } else if (window.top === window && innerWidth >= 700) {
+        // Ember is drawn for a phone, so a computer or tablet shows it as a tall column in the middle.
+        document.body.className = 'wide';
+        var frame = document.createElement('iframe');
+        frame.src = '/ember-download/app/'; frame.title = 'Ember'; frame.allow = 'web-share; clipboard-write';
+        document.body.appendChild(frame);
       } else {
-        ["/ember-download/app/_expo/static/js/web/__expo-metro-runtime-a75cbb0a3bb0b930e7b6db73a09a7b53.js","/ember-download/app/_expo/static/js/web/__common-590c330e2a8ae2cb4dcfccbf194e39b7.js","/ember-download/app/_expo/static/js/web/index-664b0e37e489593c9c6fffc05feaceb8.js"].forEach(function (src) { var s = document.createElement('script'); s.src = src; s.async = false; s.onerror = function () { document.getElementById('stuck').hidden = false; }; document.body.appendChild(s); });
+        ["/ember-download/app/_expo/static/js/web/__expo-metro-runtime-a75cbb0a3bb0b930e7b6db73a09a7b53.js","/ember-download/app/_expo/static/js/web/__common-f9b3304ae2fef42179f9d1c89ac80e49.js","/ember-download/app/_expo/static/js/web/index-0b822aa056428f8493572cc98cc59f4b.js"].forEach(function (src) { var s = document.createElement('script'); s.src = src; s.async = false; s.onerror = function () { document.getElementById('stuck').hidden = false; }; document.body.appendChild(s); });
         // The flame stays until the first screen is up.
         var root = document.getElementById('root');
         var seen = new MutationObserver(function () { if (root.textContent) { seen.disconnect(); document.getElementById('boot').remove(); } });

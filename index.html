@@ -23,6 +23,7 @@
   h1 em { font-style: normal; color: var(--flame); }
   .lead { font-size: 18px; line-height: 1.5; color: var(--muted); margin: 0 0 30px; }
   .btn { display: flex; align-items: center; justify-content: center; gap: 10px; height: 60px; border-radius: 30px; background: var(--flame); color: #1A0800; font-weight: 600; font-size: 17px; text-decoration: none; transition: transform 0.15s; }
+  .btn.alt { background: none; color: var(--text); box-shadow: inset 0 0 0 1.5px #3A3A3F; }
   .btn:active { transform: scale(0.97); }
   .btn svg { width: 20px; height: 20px; }
   .small { font-size: 13px; color: var(--muted); text-align: center; margin: 12px 0 0; }
@@ -38,6 +39,7 @@
   /* Each phone sees its own way in first. */
   .on-iphone #android, .on-iphone #android-steps, .on-iphone #reminder { display: none; }
   .on-iphone #iphone h2 { margin-top: 0; }
+  #web { margin-top: 24px; }
   footer { margin-top: 40px; color: var(--muted); font-size: 13px; line-height: 2; text-align: center; }
   footer a { color: inherit; }
   a.inline { color: var(--hi); }
@@ -60,6 +62,11 @@
 
   <div id="iphone-first"></div>
 
+  <div id="web">
+    <a class="btn alt" href="app/?web">Use Ember on the web</a>
+    <p class="small">Nothing to download. You’ll need to create an account.</p>
+  </div>
+
   <ul class="features">
     <li><b>Read and log</b><span>Read your Bible, then log it in seconds.</span></li>
     <li><b>Keep your streak</b><span>Your ember grows every day you read<span id="reminder">, with a reminder at the time you choose</span>.</span></li>
@@ -78,7 +85,7 @@
   <section id="iphone">
     <h2>On an iPhone</h2>
     <p class="note">Open this page in Safari or Chrome, tap the button, and add Ember to your Home Screen. No App Store needed.</p>
-    <a class="btn" id="open-ember" href="app/">Get Ember for iPhone</a>
+    <a class="btn" id="open-ember" href="app/?add">Get Ember for iPhone</a>
     <p class="small">Free</p>
   </section>
 
